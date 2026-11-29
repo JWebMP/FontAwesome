@@ -27,23 +27,18 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @author GedMarc
  */
-public class FontAwesome5PageConfiguratorTest
+public class FontAwesome5PageConfiguratorTest {
 
-{
-
-	public FontAwesome5PageConfiguratorTest()
-	{
-	}
+    public FontAwesome5PageConfiguratorTest() {}
 
     @Test
-    public void angularDependenciesSupportAngular22()
-    {
+    public void angularDependenciesSupportAngular22() {
         Page<?> page = new Page<>();
         new FontAwesome5PageConfigurator().configureAngular(page);
         TsDependency dependency = page.getBody().getConfigurations(TsDependency.class, false).stream()
                 .filter(d -> d.value().equals("@fortawesome/angular-fontawesome"))
-                .findFirst().orElseThrow();
+                .findFirst()
+                .orElseThrow();
         assertEquals("^5.1.0", dependency.version());
     }
-
 }

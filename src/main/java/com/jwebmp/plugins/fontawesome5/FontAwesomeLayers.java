@@ -16,131 +16,108 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 
 @NgImportReference(value = "FaLayersComponent", reference = "@fortawesome/angular-fontawesome")
 @NgImportModule("FaLayersComponent")
-public class FontAwesomeLayers<J extends FontAwesomeLayers<J>> extends DivSimple<J> implements INgComponent<J>
-{
-    public FontAwesomeLayers()
-    {
+public class FontAwesomeLayers<J extends FontAwesomeLayers<J>> extends DivSimple<J> implements INgComponent<J> {
+    public FontAwesomeLayers() {
         setTag("fa-layers");
     }
 
     @SuppressWarnings("unchecked")
-    public J addIcon(FontAwesome<?> icon)
-    {
+    public J addIcon(FontAwesome<?> icon) {
         add(icon);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J addCounter(FontAwesomeLayerCounter icon)
-    {
+    public J addCounter(FontAwesomeLayerCounter icon) {
         add(icon);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J addText(FontAwesomeLayerText icon)
-    {
+    public J addText(FontAwesomeLayerText icon) {
         add(icon);
         return (J) this;
     }
 
     @NotNull
     @SuppressWarnings("unchecked")
-    public J setSize(FontAwesomeSizes size)
-    {
+    public J setSize(FontAwesomeSizes size) {
         addAttribute("size", size.toString());
         return (J) this;
     }
 
     @NotNull
     @SuppressWarnings("unchecked")
-    public J spin()
-    {
+    public J spin() {
         addAttribute("[spin]", "true");
         return (J) this;
     }
 
-
     @NotNull
     @SuppressWarnings("unchecked")
-    public J pulse()
-    {
+    public J pulse() {
         addAttribute("[pulse]", "true");
         return (J) this;
     }
 
-
     @NotNull
     @SuppressWarnings("unchecked")
-    public J pullRight()
-    {
+    public J pullRight() {
         addAttribute("pull", "right");
         return (J) this;
     }
 
-
     @NotNull
     @SuppressWarnings("unchecked")
-    public J pullLeft()
-    {
+    public J pullLeft() {
         addAttribute("pull", "left");
         return (J) this;
     }
 
-
     @NotNull
     @SuppressWarnings("unchecked")
-    public J border()
-    {
+    public J border() {
         addAttribute("[border]", "true");
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J inverse()
-    {
+    public J inverse() {
         addAttribute("[inverse]", "true");
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J style(CSSImpl css)
-    {
+    public J style(CSSImpl css) {
         addAttribute("[styles]", "{" + css.toString() + "}");
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J primaryColour(String primary)
-    {
+    public J primaryColour(String primary) {
         addAttribute("primaryColor", primary);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J secondaryColour(String secondary)
-    {
+    public J secondaryColour(String secondary) {
         addAttribute("secondaryColor", secondary);
         return (J) this;
     }
 
-
     @NotNull
     @SuppressWarnings("unchecked")
-    public J fixedWidth()
-    {
+    public J fixedWidth() {
         addAttribute("[fixedWidth]", "true");
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J transform(FontAwesomeTransforms... transforms)
-    {
-        StringBuilder attributeValue = new StringBuilder(StringUtils.trimToEmpty(getAttributes().get("data-fa-transform")));
-        for (FontAwesomeTransforms transform : transforms)
-        {
-            attributeValue.append(transform)
-                    .append(STRING_SPACE);
+    public J transform(FontAwesomeTransforms... transforms) {
+        StringBuilder attributeValue =
+                new StringBuilder(StringUtils.trimToEmpty(getAttributes().get("data-fa-transform")));
+        for (FontAwesomeTransforms transform : transforms) {
+            attributeValue.append(transform).append(STRING_SPACE);
         }
         addAttribute("transform", attributeValue.toString());
         return (J) this;

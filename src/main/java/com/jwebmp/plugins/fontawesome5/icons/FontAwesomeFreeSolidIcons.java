@@ -9,8 +9,7 @@ import java.util.Set;
  * Free solid icons in Font Awesome 7.3.1 (1422 canonical names).
  * Generated from public metadata by scripts/generate-icon-enums.py. No aliases.
  */
-public enum FontAwesomeFreeSolidIcons implements IFontAwesomeFreeIcon
-{
+public enum FontAwesomeFreeSolidIcons implements IFontAwesomeFreeIcon {
     $0,
     $1,
     $2,
@@ -1435,14 +1434,22 @@ public enum FontAwesomeFreeSolidIcons implements IFontAwesomeFreeIcon
     z;
 
     @Override
-    public IconFamily getFamily() { return IconFamily.Classic; }
+    public IconFamily getFamily() {
+        return IconFamily.Classic;
+    }
 
     @Override
-    public IconVariant getVariant() { return IconVariant.Solid; }
+    public IconVariant getVariant() {
+        return IconVariant.Solid;
+    }
 
     @Override
-    public Set<IconVariant> getSupportedVariants() { return Set.of(getVariant()); }
+    public Set<IconVariant> getSupportedVariants() {
+        return Set.of(getVariant());
+    }
 
     @Override
-    public String toString() { return "fa-" + toAngularIconAttributeName(); }
+    public String toString() {
+        return "fa-" + toAngularIconAttributeName();
+    }
 }

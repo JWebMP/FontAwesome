@@ -9,8 +9,7 @@ import java.util.Set;
  * Free regular icons in Font Awesome 7.3.1 (169 canonical names).
  * Generated from public metadata by scripts/generate-icon-enums.py. No aliases.
  */
-public enum FontAwesomeFreeRegularIcons implements IFontAwesomeFreeIcon
-{
+public enum FontAwesomeFreeRegularIcons implements IFontAwesomeFreeIcon {
     address_book,
     address_card,
     alarm_clock,
@@ -182,14 +181,22 @@ public enum FontAwesomeFreeRegularIcons implements IFontAwesomeFreeIcon
     window_restore;
 
     @Override
-    public IconFamily getFamily() { return IconFamily.Classic; }
+    public IconFamily getFamily() {
+        return IconFamily.Classic;
+    }
 
     @Override
-    public IconVariant getVariant() { return IconVariant.Regular; }
+    public IconVariant getVariant() {
+        return IconVariant.Regular;
+    }
 
     @Override
-    public Set<IconVariant> getSupportedVariants() { return Set.of(getVariant()); }
+    public Set<IconVariant> getSupportedVariants() {
+        return Set.of(getVariant());
+    }
 
     @Override
-    public String toString() { return "fa-" + toAngularIconAttributeName(); }
+    public String toString() {
+        return "fa-" + toAngularIconAttributeName();
+    }
 }

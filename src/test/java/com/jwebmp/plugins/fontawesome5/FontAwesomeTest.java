@@ -35,12 +35,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.IComponent
 /**
  * @author GedMarc
  */
-public class FontAwesomeTest
+public class FontAwesomeTest {
 
-{
-
-    public FontAwesomeTest()
-    {
-    }
-
+    public FontAwesomeTest() {}
 }

@@ -11,32 +11,25 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 
 @NgImportReference(value = "FaLayersTextComponent", reference = "@fortawesome/angular-fontawesome")
 @NgImportModule("FaLayersTextComponent")
-
-public class FontAwesomeLayerText<J extends FontAwesomeLayerText<J>> extends DivSimple<J>
-{
-    public FontAwesomeLayerText()
-    {
+public class FontAwesomeLayerText<J extends FontAwesomeLayerText<J>> extends DivSimple<J> {
+    public FontAwesomeLayerText() {
         setTag("fa-layers-text");
     }
 
     @Override
-    public @NotNull J setText(String text)
-    {
+    public @NotNull J setText(String text) {
         addAttribute("content", text);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J transform(FontAwesomeTransforms... transforms)
-    {
-        StringBuilder attributeValue = new StringBuilder(StringUtils.trimToEmpty(getAttributes().get("data-fa-transform")));
-        for (FontAwesomeTransforms transform : transforms)
-        {
-            attributeValue.append(transform)
-                    .append(STRING_SPACE);
+    public J transform(FontAwesomeTransforms... transforms) {
+        StringBuilder attributeValue =
+                new StringBuilder(StringUtils.trimToEmpty(getAttributes().get("data-fa-transform")));
+        for (FontAwesomeTransforms transform : transforms) {
+            attributeValue.append(transform).append(STRING_SPACE);
         }
         addAttribute("transform", attributeValue.toString());
         return (J) this;
     }
-
 }

@@ -44,11 +44,13 @@ import java.util.*;
  * @since 15 Feb 2017
  */
 @SuppressWarnings("unused")
-@PluginInformation(pluginName = "Font Awesome",
+@PluginInformation(
+        pluginName = "Font Awesome",
         pluginUniqueName = "font-awesome",
-        pluginDescription = "Font Awesome gives you scalable vector icons that can instantly be customized — size, color, drop shadow, " +
-                "and" +
-                " anything that can be done with the power of CSS. ",
+        pluginDescription =
+                "Font Awesome gives you scalable vector icons that can instantly be customized — size, color, drop shadow, "
+                        + "and"
+                        + " anything that can be done with the power of CSS. ",
         pluginVersion = "7.3.1",
         pluginCategories = "fonts, icons",
         pluginSubtitle = "In a single collection, Font Awesome is a pictographic language of web-related actions. ",
@@ -62,12 +64,9 @@ import java.util.*;
         pluginGroupId = "com.jwebmp.plugins.iconsets",
         pluginArtifactId = "jwebmp-font-awesome5",
         pluginModuleName = "com.jwebmp.plugins.fontawesome5",
-        pluginStatus = PluginStatus.Released
-)
+        pluginStatus = PluginStatus.Released)
 @NgBootModuleImport("FontAwesomeModule")
-public class FontAwesome5PageConfigurator
-        implements IPageConfigurator<FontAwesome5PageConfigurator>
-{
+public class FontAwesome5PageConfigurator implements IPageConfigurator<FontAwesome5PageConfigurator> {
     private static final String FA_VERSION = "^7.3.1";
 
     /**
@@ -81,8 +80,7 @@ public class FontAwesome5PageConfigurator
      */
     public static final Map<FontAwesomeStyles, String> tsDependencies = new HashMap<>();
 
-    static
-    {
+    static {
         tsDependencies.put(FontAwesomeStyles.Classic, "@fortawesome/free-solid-svg-icons");
         tsDependencies.put(FontAwesomeStyles.Brand, "@fortawesome/free-brands-svg-icons");
     }
@@ -102,9 +100,8 @@ public class FontAwesome5PageConfigurator
     /**
      * Constructor FontAwesome5PageConfigurator creates a new FontAwesome5PageConfigurator instance.
      */
-    public FontAwesome5PageConfigurator()
-    {
-        //Nothing Needed
+    public FontAwesome5PageConfigurator() {
+        // Nothing Needed
     }
 
     /**
@@ -115,8 +112,7 @@ public class FontAwesome5PageConfigurator
      */
     @NotNull
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
@@ -125,37 +121,36 @@ public class FontAwesome5PageConfigurator
      * Skipped entirely when Kit mode is active.
      */
     @Override
-    public IPage<?> configureAngular(IPage<?> page)
-    {
-        if (!Strings.isNullOrEmpty(kitCode))
-        {
+    public IPage<?> configureAngular(IPage<?> page) {
+        if (!Strings.isNullOrEmpty(kitCode)) {
             return page;
         }
 
         // Core packages always needed when using npm-based icons
-        page.getBody().addConfiguration(
-                AnnotationUtils.getTsDependency("@fortawesome/fontawesome-svg-core", FA_VERSION, "fontawesome-svg-core"));
-        page.getBody().addConfiguration(
-                AnnotationUtils.getTsDependency("@fortawesome/angular-fontawesome", "^5.1.0", "fontawesome-angular"));
+        page.getBody()
+                .addConfiguration(AnnotationUtils.getTsDependency(
+                        "@fortawesome/fontawesome-svg-core", FA_VERSION, "fontawesome-svg-core"));
+        page.getBody()
+                .addConfiguration(AnnotationUtils.getTsDependency(
+                        "@fortawesome/angular-fontawesome", "^5.1.0", "fontawesome-angular"));
 
         // Free icon family packages — only add what's enabled
-        if (enabledFamilies.contains(IconFamily.Classic))
-        {
-            page.getBody().addConfiguration(
-                    AnnotationUtils.getTsDependency("@fortawesome/free-solid-svg-icons", FA_VERSION, "fontawesome-svg-solid"));
+        if (enabledFamilies.contains(IconFamily.Classic)) {
+            page.getBody()
+                    .addConfiguration(AnnotationUtils.getTsDependency(
+                            "@fortawesome/free-solid-svg-icons", FA_VERSION, "fontawesome-svg-solid"));
         }
-        if (enabledFamilies.contains(IconFamily.Brands))
-        {
-            page.getBody().addConfiguration(
-                    AnnotationUtils.getTsDependency("@fortawesome/free-brands-svg-icons", FA_VERSION, "fontawesome-svg-brands"));
+        if (enabledFamilies.contains(IconFamily.Brands)) {
+            page.getBody()
+                    .addConfiguration(AnnotationUtils.getTsDependency(
+                            "@fortawesome/free-brands-svg-icons", FA_VERSION, "fontawesome-svg-brands"));
         }
 
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 
@@ -166,8 +161,7 @@ public class FontAwesome5PageConfigurator
      *
      * @param family the icon family to enable
      */
-    public static void enableFamily(IconFamily family)
-    {
+    public static void enableFamily(IconFamily family) {
         enabledFamilies.add(family);
     }
 
@@ -176,31 +170,27 @@ public class FontAwesome5PageConfigurator
      *
      * @param family the icon family to disable
      */
-    public static void disableFamily(IconFamily family)
-    {
+    public static void disableFamily(IconFamily family) {
         enabledFamilies.remove(family);
     }
 
     /**
      * Returns whether the given icon family is enabled.
      */
-    public static boolean isFamilyEnabled(IconFamily family)
-    {
+    public static boolean isFamilyEnabled(IconFamily family) {
         return enabledFamilies.contains(family);
     }
 
     /**
      * Returns the set of currently enabled icon families.
      */
-    public static Set<IconFamily> getEnabledFamilies()
-    {
+    public static Set<IconFamily> getEnabledFamilies() {
         return EnumSet.copyOf(enabledFamilies);
     }
 
     // ── Kit code ─────────────────────────────────────────────
 
-    public static String getKitCode()
-    {
+    public static String getKitCode() {
         return kitCode;
     }
 
@@ -213,8 +203,7 @@ public class FontAwesome5PageConfigurator
      *
      * @param kitCode the kit identifier, e.g. "cf4534f35c"
      */
-    public static void setKitCode(String kitCode)
-    {
+    public static void setKitCode(String kitCode) {
         FontAwesome5PageConfigurator.kitCode = kitCode;
     }
 
@@ -225,10 +214,8 @@ public class FontAwesome5PageConfigurator
      *
      * @return The config options currently set (only search pseudo currently enabled)
      */
-    public static FontAwesomeConfigOptions<?> getConfigOptions()
-    {
-        if (FontAwesome5PageConfigurator.configOptions == null)
-        {
+    public static FontAwesomeConfigOptions<?> getConfigOptions() {
+        if (FontAwesome5PageConfigurator.configOptions == null) {
             FontAwesome5PageConfigurator.configOptions = new FontAwesomeConfigOptions<>();
         }
         return FontAwesome5PageConfigurator.configOptions;

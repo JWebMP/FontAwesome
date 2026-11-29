@@ -29,9 +29,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @author GedMarc
  * @since 10 May 2016
  */
-public enum FontAwesomeIcons
-        implements IFontAwesomeIcon
-{
+public enum FontAwesomeIcons implements IFontAwesomeIcon {
     $0,
     $1,
     $2,
@@ -2020,12 +2018,9 @@ public enum FontAwesomeIcons
     virgo,
     volume,
     web_awesome,
-
     ;
 
-    FontAwesomeIcons()
-    {
-    }
+    FontAwesomeIcons() {}
 
     /**
      * Returns the font awesome class string
@@ -2033,9 +2028,7 @@ public enum FontAwesomeIcons
      * @return
      */
     @Override
-    public String toString()
-    {
+    public String toString() {
         return "fa-" + name().replace("$", "").replace(CHAR_UNDERSCORE, CHAR_DASH);
     }
-
 }

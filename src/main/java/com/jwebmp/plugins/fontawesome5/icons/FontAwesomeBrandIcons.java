@@ -4,9 +4,7 @@ import com.jwebmp.plugins.fontawesome5.IFontAwesomeIcon;
 
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.*;
 
-public enum FontAwesomeBrandIcons
-        implements IFontAwesomeIcon
-{
+public enum FontAwesomeBrandIcons implements IFontAwesomeIcon {
     $42_group,
     $500px,
     accessible_icon,
@@ -603,13 +601,10 @@ public enum FontAwesomeBrandIcons
     youtube_shorts,
     zoom,
     zulip,
-
     ;
 
     @Override
-    public String toString()
-    {
-        return "fa-" + name().replace("$", "")
-                             .replace(CHAR_UNDERSCORE, CHAR_DASH);
+    public String toString() {
+        return "fa-" + name().replace("$", "").replace(CHAR_UNDERSCORE, CHAR_DASH);
     }
 }

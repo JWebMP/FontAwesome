@@ -9,23 +9,22 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class FreeIconCatalogTest
-{
+class FreeIconCatalogTest {
     @Test
-    void freeCatalogsHaveDistinctMembership()
-    {
+    void freeCatalogsHaveDistinctMembership() {
         assertEquals(1422, FontAwesomeFreeSolidIcons.values().length);
         assertEquals(169, FontAwesomeFreeRegularIcons.values().length);
         assertEquals(572, FontAwesomeFreeBrandsIcons.values().length);
         assertNotNull(FontAwesomeFreeSolidIcons.hexagon);
         assertThrows(IllegalArgumentException.class, () -> FontAwesomeFreeRegularIcons.valueOf("hexagon"));
         assertThrows(IllegalArgumentException.class, () -> FontAwesomeFreeSolidIcons.valueOf("abacus"));
-        assertThrows(IllegalArgumentException.class, () -> FontAwesomeFreeSolidIcons.heart.requireVariant(IconVariant.Regular));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> FontAwesomeFreeSolidIcons.heart.requireVariant(IconVariant.Regular));
     }
 
     @Test
-    void oldEnumsIncludeNewNamesAndRetainOldAliases()
-    {
+    void oldEnumsIncludeNewNamesAndRetainOldAliases() {
         assertNotNull(FontAwesomeIcons.hexagon);
         assertNotNull(FontAwesomeIcons.alarm_clock);
         assertNotNull(FontAwesomeIcons.check_circle);
@@ -38,8 +37,7 @@ class FreeIconCatalogTest
     }
 
     @Test
-    void freeMetadataSelectsTheCorrectAssets()
-    {
+    void freeMetadataSelectsTheCorrectAssets() {
         assertEquals("@fortawesome/free-regular-svg-icons", FontAwesomeFreeRegularIcons.heart.getNpmPackage());
         assertEquals("fab", FontAwesomeFreeBrandsIcons.bluesky.getAngularPrefix());
         assertEquals(IconFamily.Brands, FontAwesomeFreeBrandsIcons.bluesky.getFamily());
@@ -48,8 +46,7 @@ class FreeIconCatalogTest
     }
 
     @Test
-    void angularComponentUsesFreeCatalogStyle()
-    {
+    void angularComponentUsesFreeCatalogStyle() {
         var icon = new FontAwesome<>(FontAwesomeStyles.Classic, FontAwesomeFreeRegularIcons.heart);
         String html = icon.toString(true);
         assertTrue(html.contains("['far','heart']"), html);

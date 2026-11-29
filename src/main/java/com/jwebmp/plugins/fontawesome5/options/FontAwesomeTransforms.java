@@ -24,10 +24,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * combination of rotate-#, flip-v, and flip-h with any arbitrary value. Units are degrees with negative numbers allowed (see fifth icon in the
  * example). For clarity in the example, we’ve added a background color on the icon so you can see the effect.
  */
-public enum FontAwesomeTransforms
-        implements ICssClassName
-{
-
+public enum FontAwesomeTransforms implements ICssClassName {
     Grow_1,
     Grow_2,
     Grow_3,
@@ -92,9 +89,7 @@ public enum FontAwesomeTransforms
     Flip_H;
 
     @Override
-    public String toString()
-    {
-        return name().toLowerCase()
-                     .replace(CHAR_UNDERSCORE, CHAR_DASH);
+    public String toString() {
+        return name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
     }
 }

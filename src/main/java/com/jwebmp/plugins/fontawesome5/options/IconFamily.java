@@ -13,8 +13,7 @@ package com.jwebmp.plugins.fontawesome5.options;
  * <p>
  * <strong>Kit:</strong> Kit, Kit_Custom — custom uploaded icons via Font Awesome Kits
  */
-public enum IconFamily
-{
+public enum IconFamily {
     // ── Free Styles ─────────────────────────────────────────
     /**
      * Classic family — supports Solid, Regular, Light, Thin
@@ -141,10 +140,7 @@ public enum IconFamily
     Slab_Press_Duo;
 
     @Override
-    public String toString()
-    {
-        return name().replace('_', '-')
-                     .toLowerCase();
+    public String toString() {
+        return name().replace('_', '-').toLowerCase();
     }
 }
-

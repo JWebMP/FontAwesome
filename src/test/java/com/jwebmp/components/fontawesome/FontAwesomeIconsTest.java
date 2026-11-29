@@ -23,19 +23,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author ged_m
  */
-public class FontAwesomeIconsTest
-{
+public class FontAwesomeIconsTest {
 
-    public FontAwesomeIconsTest()
-    {
-    }
+    public FontAwesomeIconsTest() {}
 
     @Test
-    public void testToString()
-    {
+    public void testToString() {
         FontAwesomeIcons icon = FontAwesomeIcons.utensils;
         System.out.println(icon);
         Assertions.assertEquals("fa-utensils", icon.toString());
     }
-
 }

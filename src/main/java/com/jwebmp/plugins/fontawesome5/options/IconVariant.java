@@ -5,8 +5,7 @@ package com.jwebmp.plugins.fontawesome5.options;
  * <p>
  * These represent the weight/style of the icon within a given family.
  */
-public enum IconVariant
-{
+public enum IconVariant {
     /**
      * Thin variant
      */
@@ -36,10 +35,7 @@ public enum IconVariant
     Brands;
 
     @Override
-    public String toString()
-    {
-        return name().replace('_', '-')
-                     .toLowerCase();
+    public String toString() {
+        return name().replace('_', '-').toLowerCase();
     }
 }
-
