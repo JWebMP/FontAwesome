@@ -3,7 +3,7 @@ package com.jwebmp.plugins.fontawesome5.options;
 import com.jwebmp.core.base.interfaces.ICssClassName;
 
 public enum FontAwesomeStyles implements ICssClassName, IFontAwesomeStyle<FontAwesomeStyles> {
-    Classic("fac", "classic"),
+    Classic("fas", "classic"),
     Duotone("fad", "duotone"),
     Brand("fab", "brand"),
     Filled("far", "filled");

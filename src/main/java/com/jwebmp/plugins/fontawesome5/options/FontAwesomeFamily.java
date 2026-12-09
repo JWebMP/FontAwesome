@@ -4,7 +4,7 @@ import com.jwebmp.core.base.interfaces.ICssClassName;
 
 public enum FontAwesomeFamily implements ICssClassName, IFontAwesomeFamilies<FontAwesomeFamily> {
     Brand("fab", "brands"),
-    Classic("fac", "classic");
+    Classic("fas", "classic");
 
     private String angularText;
     private String familyName;

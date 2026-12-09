@@ -18,9 +18,9 @@
     <artifactId>font-awesome</artifactId>
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
-    <name>Font Awesome 5</name>
+    <name>Font Awesome (Free)</name>
     <url>https://github.com/JWebMP/FontAwesome</url>
-    <description>The JWebSwing implementation for the Font Awesome 5 Icon Set</description>
+    <description>JWebMP wrapper for Font Awesome Free 7.3.1 (npm @fortawesome/fontawesome-svg-core, free-solid, free-regular and free-brands svg icons with @fortawesome/angular-fontawesome): the FontAwesome Angular component, layers, lists, typed free and legacy icon catalogs, and Kit or npm delivery</description>
 
     <dependencies>
         <dependency>

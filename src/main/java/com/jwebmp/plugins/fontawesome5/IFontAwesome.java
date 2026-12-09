@@ -68,37 +68,109 @@ public interface IFontAwesome<J extends FontAwesome<J>> {
         return new FontAwesome<>(iconStyle, icon);
     }
 
+    /**
+     * Sets the icon size.
+     *
+     * @param size
+     * 	the size
+     *
+     * @return Always this object
+     */
     @NotNull
     J setSize(FontAwesomeSizes size);
 
+    /**
+     * Spins the icon continuously.
+     *
+     * @return Always this object
+     */
     @NotNull
     J spin();
 
+    /**
+     * Spins the icon in eight steps.
+     *
+     * @return Always this object
+     */
     @NotNull
     J pulse();
 
+    /**
+     * Floats the icon to the right.
+     *
+     * @return Always this object
+     */
     @NotNull
     J pullRight();
 
+    /**
+     * Floats the icon to the left.
+     *
+     * @return Always this object
+     */
     @NotNull
     J pullLeft();
 
+    /**
+     * Draws a border around the icon.
+     *
+     * @return Always this object
+     */
     @NotNull
     J border();
 
+    /**
+     * Gives the icon a fixed width so icons line up in lists and menus.
+     *
+     * @return Always this object
+     */
     @NotNull
     J fixedWidth();
 
+    /**
+     * Applies transforms to the icon, appended to any already set.
+     *
+     * @param transforms
+     * 	the transforms to apply
+     *
+     * @return Always this object
+     */
     @NotNull
     J transform(FontAwesomeTransforms... transforms);
 
+    /**
+     * Returns the icon style.
+     *
+     * @return the style, null when none has been set
+     */
     FontAwesomeStyles getStyle();
 
+    /**
+     * Sets the icon style.
+     *
+     * @param style
+     * 	the style
+     *
+     * @return Always this object
+     */
     @NotNull
     J setStyle(FontAwesomeStyles style);
 
+    /**
+     * Returns the icon.
+     *
+     * @return the icon, null when none has been set
+     */
     IFontAwesomeIcon getIcon();
 
+    /**
+     * Sets the icon.
+     *
+     * @param icon
+     * 	the icon
+     *
+     * @return Always this object
+     */
     @NotNull
     J setIcon(IFontAwesomeIcon icon);
 }

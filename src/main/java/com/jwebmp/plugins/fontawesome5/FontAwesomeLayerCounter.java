@@ -16,6 +16,9 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 @NgImportModule("FaLayersCounterComponent")
 public class FontAwesomeLayerCounter<J extends FontAwesomeLayerCounter<J>> extends DivSimple<J>
         implements INgComponent<J> {
+    /**
+     * Creates a layers counter, the {@code fa-layers-counter} component, which shows a number or short text on a layered icon.
+     */
     public FontAwesomeLayerCounter() {
         setTag("fa-layers-counter");
     }
@@ -26,6 +29,14 @@ public class FontAwesomeLayerCounter<J extends FontAwesomeLayerCounter<J>> exten
         return (J) this;
     }
 
+    /**
+     * Adds transforms to the counter, appended to any already set.
+     *
+     * @param transforms
+     * 	the transforms to apply
+     *
+     * @return Always this object
+     */
     @SuppressWarnings("unchecked")
     public J transform(FontAwesomeTransforms... transforms) {
         StringBuilder attributeValue =

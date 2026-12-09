@@ -10,6 +10,16 @@ public class FontAwesomeSwapOnClick extends Feature<GlobalFeatures, JavaScriptPa
     private final ICssClassName icon1;
     private final ICssClassName icon2;
 
+    /**
+     * Creates a feature that swaps an icon between two classes when the component is clicked.
+     *
+     * @param component
+     * 	the clickable component holding the icon
+     * @param icon1
+     * 	the class toggled off on click
+     * @param icon2
+     * 	the class toggled on on click
+     */
     public FontAwesomeSwapOnClick(ComponentHierarchyBase component, ICssClassName icon1, ICssClassName icon2) {
         super("FontAwesomeSwapOnClick", component);
         this.icon1 = icon1;

@@ -190,6 +190,11 @@ public class FontAwesome5PageConfigurator implements IPageConfigurator<FontAweso
 
     // ── Kit code ─────────────────────────────────────────────
 
+    /**
+     * Returns the Kit code.
+     *
+     * @return the Kit code, empty when npm packages are used
+     */
     public static String getKitCode() {
         return kitCode;
     }

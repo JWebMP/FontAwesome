@@ -40,9 +40,16 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getNgImportReference;
 
 /**
- * The FontAwesome project.
+ * A Font Awesome icon: the {@code fa-icon} Angular component of {@code @fortawesome/angular-fontawesome}, rendered as an
+ * {@code <i>}-based JWebMP element (<a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-i-element">WHATWG
+ * HTML, the i element</a>). The icon definition is imported from the npm package of its catalog and registered with the
+ * {@code FaIconLibrary}; the {@code [icon]} input is the style prefix and icon name. See the
+ * <a href="https://docs.fontawesome.com/web/use-with/angular">Font Awesome Angular documentation</a>.
  * <p>
+ * Without a style the icon is classic, or brand for brand icons.
  *
+ * @param <J>
+ * 		Always this type
  * @author GedMarc
  * @version 1.0
  * @since 21 May 2016
@@ -75,11 +82,27 @@ public class FontAwesome<J extends FontAwesome<J>> extends Italic<J>
         setTag("fa-icon");
     }
 
+    /**
+     * The style that applies: the chosen style or, when none was chosen, brand for brand icons and classic otherwise.
+     */
+    private FontAwesomeStyles effectiveStyle() {
+        if (style != null) {
+            return style;
+        }
+        return icon instanceof FontAwesomeBrandIcons ? FontAwesomeStyles.Brand : FontAwesomeStyles.Classic;
+    }
+
+    /**
+     * The identifier the icon definition is imported as in the generated Angular code: the style prefix followed by the
+     * definition name, for example {@code fasfaUtensils}.
+     *
+     * @return the TypeScript identifier of the icon definition
+     */
     public String getFieldIdentifier() {
         if (icon instanceof IFontAwesomeFreeIcon freeIcon) {
             return freeIcon.getAngularPrefix() + icon.toAngularIcon();
         }
-        return style.getAngularText() + icon.toAngularIcon();
+        return effectiveStyle().getAngularText() + icon.toAngularIcon();
     }
 
     @Override
@@ -87,7 +110,7 @@ public class FontAwesome<J extends FontAwesome<J>> extends Italic<J>
         List<NgImportReference> out = INgComponent.super.getAllImportAnnotations();
         String iconPackage = icon instanceof IFontAwesomeFreeIcon freeIcon
                 ? freeIcon.getNpmPackage()
-                : FontAwesome5PageConfigurator.tsDependencies.get(style);
+                : FontAwesome5PageConfigurator.tsDependencies.get(effectiveStyle());
         if (icon instanceof IFontAwesomeFreeIcon) {
             addConfiguration(AnnotationUtils.getTsDependency(
                     iconPackage, "^7.3.1", "fontawesome-free-" + ((IFontAwesomeFreeIcon) icon).getVariant()));
@@ -196,21 +219,50 @@ public class FontAwesome<J extends FontAwesome<J>> extends Italic<J>
         return (J) this;
     }
 
+    /**
+     * Inverts the icon colour ({@code inverse} input of {@code fa-icon}).
+     *
+     * @return Always this object
+     */
     public J inverse() {
         addAttribute("[inverse]", "true");
         return (J) this;
     }
 
+    /**
+     * Applies inline styles to the icon through the {@code styles} input of {@code fa-icon}.
+     *
+     * @param css
+     * 	the styles to apply
+     *
+     * @return Always this object
+     */
     public J style(CSSImpl css) {
         addAttribute("[styles]", "{" + css.toString() + "}");
         return (J) this;
     }
 
+    /**
+     * Sets the primary colour of a duotone icon ({@code primaryColor} input).
+     *
+     * @param primary
+     * 	a CSS colour
+     *
+     * @return Always this object
+     */
     public J primaryColour(String primary) {
         addAttribute("primaryColor", primary);
         return (J) this;
     }
 
+    /**
+     * Sets the secondary colour of a duotone icon ({@code secondaryColor} input).
+     *
+     * @param secondary
+     * 	a CSS colour
+     *
+     * @return Always this object
+     */
     public J secondaryColour(String secondary) {
         addAttribute("secondaryColor", secondary);
         return (J) this;

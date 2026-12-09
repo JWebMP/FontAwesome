@@ -68,6 +68,9 @@ public class FontAwesomeConfigOptions<J extends FontAwesomeConfigOptions<J>> ext
      */
     private Boolean showMissingIcons = true;
 
+    /**
+     * Creates the options with the library defaults.
+     */
     public FontAwesomeConfigOptions() {
         // No config required
     }

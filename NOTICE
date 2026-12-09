@@ -3,4 +3,12 @@ Copyright (c) JWebMP contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This plugin declares no third-party npm library of its own.
+This plugin declares the following third-party libraries as npm dependencies. They are
+downloaded by the application build and are not redistributed in this artifact; each remains
+under its own licence.
+
+  @fortawesome/fontawesome-svg-core - MIT - https://fontawesome.com
+  @fortawesome/angular-fontawesome - MIT - https://github.com/FortAwesome/angular-fontawesome
+  @fortawesome/free-solid-svg-icons - CC-BY-4.0 (icons), MIT (code) - https://fontawesome.com/license/free
+  @fortawesome/free-regular-svg-icons - CC-BY-4.0 (icons), MIT (code) - https://fontawesome.com/license/free
+  @fortawesome/free-brands-svg-icons - CC-BY-4.0 (icons), MIT (code) - https://fontawesome.com/license/free
