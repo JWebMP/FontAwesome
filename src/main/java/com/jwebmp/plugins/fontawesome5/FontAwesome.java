@@ -98,6 +98,9 @@ public class FontAwesome<J extends FontAwesome<J>> extends Italic<J>
      * @return the TypeScript identifier of the icon definition
      */
     public String getFieldIdentifier() {
+        if (icon == null) {
+            return "";
+        }
         if (icon instanceof IFontAwesomeFreeIcon freeIcon) {
             return freeIcon.getAngularPrefix() + icon.toAngularIcon();
         }
@@ -107,14 +110,20 @@ public class FontAwesome<J extends FontAwesome<J>> extends Italic<J>
     @Override
     protected void init() {
         List<NgImportReference> out = INgComponent.super.getAllImportAnnotations();
-        String iconPackage = icon instanceof IFontAwesomeFreeIcon freeIcon
-                ? freeIcon.getNpmPackage()
-                : FontAwesome5PageConfigurator.tsDependencies.get(effectiveStyle());
-        if (icon instanceof IFontAwesomeFreeIcon) {
-            addConfiguration(AnnotationUtils.getTsDependency(
-                    iconPackage, "^7.3.1", "fontawesome-free-" + ((IFontAwesomeFreeIcon) icon).getVariant()));
+        if (icon != null) {
+            String iconPackage = icon instanceof IFontAwesomeFreeIcon freeIcon
+                    ? freeIcon.getNpmPackage()
+                    : FontAwesome5PageConfigurator.tsDependencies.get(effectiveStyle());
+            if (icon instanceof IFontAwesomeFreeIcon freeIcon) {
+                addConfiguration(AnnotationUtils.getTsDependency(
+                        iconPackage, "^7.3.1", "fontawesome-free-" + freeIcon.getVariant()));
+            } else if (iconPackage != null && iconPackage.startsWith("@fortawesome/free-")) {
+                // a legacy constant: the package of its style has to be installed too, whether or not a family was enabled
+                addConfiguration(AnnotationUtils.getTsDependency(
+                        iconPackage, "^7.3.1", "fontawesome-free-" + iconPackage.substring("@fortawesome/free-".length()).replace("-svg-icons", "")));
+            }
+            out.add(getNgImportReference(icon.toAngularIcon() + " as " + getFieldIdentifier(), iconPackage));
         }
-        out.add(getNgImportReference(icon.toAngularIcon() + " as " + getFieldIdentifier(), iconPackage));
         for (NgImportReference ngImportReference : out) {
             addConfiguration(
                     AnnotationUtils.getNgImportReference(ngImportReference.value(), ngImportReference.reference()));
@@ -137,6 +146,10 @@ public class FontAwesome<J extends FontAwesome<J>> extends Italic<J>
             }
             if (style == null) {
                 style = FontAwesomeStyles.Classic;
+            }
+            if (icon == null) {
+                // fa-icon throws at run time when it has no icon, so an icon-less element is a plain empty <i>
+                setTag("i");
             }
             if (icon != null) {
                 addConfiguration(AnnotationUtils.getNgConstructorBody(

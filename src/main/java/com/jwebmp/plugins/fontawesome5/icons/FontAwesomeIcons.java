@@ -1508,6 +1508,13 @@ public enum FontAwesomeIcons implements IFontAwesomeIcon {
     shapes,
     triangle_circle_square,
     share,
+    /**
+     * Not part of Font Awesome Free {@code 7.3.1}: {@code @fortawesome/free-solid-svg-icons} has no {@code faArrowTurnRight}
+     * and no {@code arrow-turn-right} alias, so an Angular build importing it fails. Use {@link #share}.
+     *
+     * @deprecated no such icon in the free packages
+     */
+    @Deprecated
     arrow_turn_right,
     mail_forward,
     share_from_square,
@@ -1883,6 +1890,13 @@ public enum FontAwesomeIcons implements IFontAwesomeIcon {
     van_shuttle,
     shuttle_van,
     vault,
+    /**
+     * Not part of Font Awesome Free {@code 7.3.1}: {@code @fortawesome/free-solid-svg-icons} has no {@code faVectorSquare},
+     * so an Angular build importing it fails. Use {@link #draw_polygon}.
+     *
+     * @deprecated no such icon in the free packages
+     */
+    @Deprecated
     vector_square,
     venus,
     venus_double,

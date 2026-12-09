@@ -265,6 +265,13 @@ public enum FontAwesomeBrandIcons implements IFontAwesomeIcon {
     megaport,
     mendeley,
     meta,
+    /**
+     * Not part of Font Awesome Free {@code 7.3.1}: {@code @fortawesome/free-brands-svg-icons} has no {@code faPRO}, so an
+     * Angular build importing it fails.
+     *
+     * @deprecated no such icon in the free packages
+     */
+    @Deprecated
     PRO,
     microblog,
     microsoft,

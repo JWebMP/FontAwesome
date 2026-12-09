@@ -82,11 +82,12 @@ public class FontAwesome5PageConfigurator implements IPageConfigurator<FontAweso
     static {
         tsDependencies.put(FontAwesomeStyles.Classic, "@fortawesome/free-solid-svg-icons");
         tsDependencies.put(FontAwesomeStyles.Brand, "@fortawesome/free-brands-svg-icons");
+        tsDependencies.put(FontAwesomeStyles.Filled, "@fortawesome/free-regular-svg-icons");
     }
 
     /**
      * Enabled free icon families. Only enabled families will have their npm packages added.
-     * Defaults to Classic and Brands for backward compatibility.
+     * Starts empty: every icon component declares the package of its own style, so this only adds the packages in advance.
      */
     private static final Set<IconFamily> enabledFamilies = new LinkedHashSet<>();
 
